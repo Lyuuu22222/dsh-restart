@@ -121,8 +121,8 @@
         spin = control.firstChild.animate({ transform: ['rotate(0deg)', 'rotate(360deg)'] }, { duration: 1200, iterations: Infinity })
       }
       try {
-        const result = await fetch('/dsh-quick-restart', {
-          method: 'POST', headers: { 'X-Quick-Restart': 'confirmed' },
+        const result = await fetch('/@lyuuu22222/dsh-restart', {
+          method: 'POST', headers: { 'X-Dsh-Restart': 'confirmed' },
           signal: AbortSignal.any([signal, AbortSignal.timeout(11000)]), redirect: 'error'
         })
         if (signal.aborted) return
@@ -144,7 +144,7 @@
   }
 
   window.__ModuleLoader__.load({
-    id: 'dsh-quick-restart',
+    id: '@lyuuu22222/dsh-restart',
     factory() {
       return { inject: [], apply(ctx) {
         if (location.protocol === 'dsh-app:' && location.hostname === 'app') {

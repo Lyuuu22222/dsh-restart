@@ -1,4 +1,4 @@
-# DSH Quick Restart · DSH 快速重启
+# DSH Restart · DSH 重启
 
 为 Windows 版 DeepSeek Harness 的「编辑」菜单右侧添加一个重启按钮。按钮随标题栏显示，支持中文和英文。
 
@@ -6,9 +6,11 @@
 
 ## 安装
 
+从 [Lyuuu22222/dsh-restart](https://github.com/Lyuuu22222/dsh-restart) 获取插件。安装后可核对包名 `@lyuuu22222/dsh-restart`。请勿用无作用域的 `dsh-restart` 从 npm 安装，那会安装其他作者的同名包。
+
 1. 准备 Windows 桌面版 DSH 和系统自带的 Windows PowerShell 5.1。插件按 DSH `0.3.0-rc.3` 的桌面接口开发。
 2. 下载并解压插件，或克隆仓库。将含有 `package.json` 和 `cordis.patch.yml` 的文件夹放在固定位置。
-3. 在 DSH 的插件管理页选择从本地目录安装，选中该文件夹，启用「DSH 快速重启」。如果已经安装同类按钮，请先停用重复项。
+3. 在 DSH 的插件管理页选择从本地目录安装，选中该文件夹，启用「DSH 重启」。如果已经安装同类按钮，请先停用重复项。
 4. 初次使用可先点击图标，再按 Esc 检查取消操作。通过本地链接安装时，移动文件夹前请先卸载插件。
 
 无需安装 npm 依赖。普通网页和没有 Windows 菜单栏的客户端不显示按钮。
@@ -29,6 +31,6 @@
 
 ## English
 
-On Windows, install the extracted folder as a local DSH bundle and enable **DSH Quick Restart**. Use the circular arrow beside **Edit**. Press Esc to cancel. **Save your work first.** Confirming forcibly closes the desktop app and interrupts running tasks. The same executable reopens with default arguments after the Host exits. If the Host takes more than 20 seconds to exit, start DSH manually once it has stopped.
+On Windows, install the extracted folder as a local DSH bundle and enable **DSH Restart**. Use the circular arrow beside **Edit**. Press Esc to cancel. **Save your work first.** Confirming forcibly closes the desktop app and interrupts running tasks. The same executable reopens with default arguments after the Host exits. If the Host takes more than 20 seconds to exit, start DSH manually once it has stopped.
 
 [MIT License](LICENSE)

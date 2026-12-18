@@ -1,7 +1,7 @@
 # Run as a separate Windows process so the desktop can stop its Host over IPC.
 $ErrorActionPreference = 'Stop'
-$target = ConvertFrom-Json -InputObject $env:QUICK_TARGET
-$env:QUICK_TARGET = $null
+$target = ConvertFrom-Json -InputObject $env:DSH_RESTART_TARGET
+$env:DSH_RESTART_TARGET = $null
 $desktop = [Diagnostics.Process]::GetProcessById($target.shell)
 $backend = [Diagnostics.Process]::GetProcessById($target.host)
 # Pin the process handles before checking the relationship to avoid PID reuse.

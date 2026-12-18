@@ -13,7 +13,7 @@ const owner = { principal: { kind: 'owner' } }
 async function request(endpoint, changes = {}, peer = owner, res = {}) {
   let result
   await endpoint.handler({
-    method: 'POST', headers: { 'x-quick-restart': 'confirmed' },
+    method: 'POST', headers: { 'x-dsh-restart': 'confirmed' },
     socket: { remoteAddress: '127.0.0.1' }, ...changes
   }, { writeHead(status) { result = status }, end() {}, ...res }, peer)
   return result
@@ -26,7 +26,7 @@ test('bundle and client register under one identity', () => {
   for (const path of Object.values(pkg.exports)) {
     for (const lang of ['zh-CN', 'en']) assert.ok(read(path.replace('*', lang)))
   }
-  assert.ok(read(pkg.dsh.bundle.patch).includes('name: ' + name))
+  assert.ok(read(pkg.dsh.bundle.patch).includes("name: '" + name + "'"))
   let module
   runInNewContext(read(pkg.exports['./client']), {
     window: { __ModuleLoader__: { load(value) { module = value } } },
@@ -61,7 +61,7 @@ test('only local owner requests with explicit confirmation are eligible', async 
   assert.equal(await request(endpoint, { socket: { remoteAddress: '192.0.2.5' } }), 403)
   assert.equal(await request(endpoint, { headers: {} }), 403)
   assert.equal(await request(endpoint, { headers: {
-    'x-quick-restart': 'confirmed', 'sec-fetch-site': 'cross-site'
+    'x-dsh-restart': 'confirmed', 'sec-fetch-site': 'cross-site'
   } }), 403)
 })
 

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "DSH Quick Restart",
+    "title": "DSH Restart",
     "description": "Add a restart button next to Edit on Windows. Confirm to close and reopen the desktop app."
   }
 }

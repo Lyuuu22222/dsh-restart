@@ -1,6 +1,8 @@
 {
-  "name": "dsh-quick-restart",
-  "version": "1.0.0",
+  "name": "@lyuuu22222/dsh-restart",
+  "version": "1.0.1",
+  "repository": { "type": "git", "url": "git+https://github.com/Lyuuu22222/dsh-restart.git" },
+  "keywords": ["dsh-plugin", "deepseek-harness", "windows", "restart"],
   "description": "Restart DeepSeek Harness from the Windows title bar after a confirmation.",
   "type": "module",
   "private": true,
@@ -9,11 +11,12 @@
   "scripts": { "test": "node --test" },
   "exports": {
     ".": "./host.js",
+    "./package.json": "./package.json",
     "./client": "./client.js",
     "./icon": "./icon.svg",
     "./locale/*.json": "./locale/*.json"
   },
-  "files": ["host.js", "relaunch.ps1", "client.js", "icon.svg", "locale", "cordis.patch.yml"],
+  "files": ["host.js", "relaunch.ps1", "client.js", "icon.svg", "locale", "cordis.patch.yml", "docs"],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml", "platforms": ["win32"] },
     "client": { "platform": "web", "immediately": true, "inject": [] }
