@@ -1,36 +1,56 @@
 # DSH Restart · DSH 重启
 
-为 Windows 版 DeepSeek Harness 的「编辑」菜单右侧添加一个重启按钮。按钮随标题栏显示，支持中文和英文。
+在 Windows 版 DeepSeek Harness 的标题栏里，**「编辑」右侧的圆形箭头**就是重启按钮。它跟随菜单栏的配色，不占用会话区域。鼠标和键盘都能操作，重启请求由 DSH 验证身份。
 
-**请先保存工作。** 确认后插件会强制关闭当前桌面主进程，运行中的任务会中断。Host 退出后，插件按默认启动参数重新打开同一程序。它不会恢复未保存的输入，也不会重放上次的命令行参数。
+| 鼠标悬停 | 键盘聚焦 |
+| --- | --- |
+| ![鼠标悬停在「编辑」右侧的圆形箭头上，提示「重启 DeepSeek Harness」](assets/screenshots/titlebar.png) | ![重启按钮获得键盘焦点后显示蓝色轮廓](assets/screenshots/keyboard.png) |
+| 点击箭头打开确认框。 | 在「编辑」上按 <kbd>→</kbd> 选中箭头。 |
+
+## 重启前先保存工作
+
+**选择「重启」会强制关闭桌面主进程。** 运行中的任务会中断，未保存的输入可能丢失。应用将按默认参数重新打开，不会重放上次的命令行参数。
+
+![重启确认框提示任务会中断，键盘焦点默认停在取消按钮上](assets/screenshots/confirm.png)
+
+| 操作 | 按键 |
+| --- | --- |
+| 在「应用」「编辑」和重启按钮之间循环移动 | <kbd>←</kbd> 或 <kbd>→</kbd> |
+| 选中圆形箭头后打开确认框 | <kbd>Enter</kbd> 或 <kbd>Space</kbd> |
+| 关闭确认框并返回重启按钮 | <kbd>Esc</kbd> |
+| 在「取消」和「重启」之间切换 | <kbd>Tab</kbd> |
+| 执行当前选项 | <kbd>Enter</kbd> 或 <kbd>Space</kbd> |
+
+确认框默认选中「取消」。首次使用时，可以按 <kbd>Enter</kbd> 打开确认框，再按 <kbd>Esc</kbd> 退出。取消不会发出重启请求。
 
 ## 安装
 
-从 [Lyuuu22222/dsh-restart](https://github.com/Lyuuu22222/dsh-restart) 获取插件。安装后可核对包名 `@lyuuu22222/dsh-restart`。请勿用无作用域的 `dsh-restart` 从 npm 安装，那会安装其他作者的同名包。
+适用于带有「应用 / 编辑」菜单栏的 **Windows 桌面版 DSH**，需要系统自带的 Windows PowerShell 5.1。普通网页不显示此按钮。以上截图来自 DSH `0.3.0-rc.4`。
 
-1. 准备 Windows 桌面版 DSH 和系统自带的 Windows PowerShell 5.1。插件按 DSH `0.3.0-rc.3` 的桌面接口开发。
-2. 下载并解压插件，或克隆仓库。将含有 `package.json` 和 `cordis.patch.yml` 的文件夹放在固定位置。
-3. 在 DSH 的插件管理页选择从本地目录安装，选中该文件夹，启用「DSH 重启」。如果已经安装同类按钮，请先停用重复项。
-4. 初次使用可先点击图标，再按 Esc 检查取消操作。通过本地链接安装时，移动文件夹前请先卸载插件。
+1. [下载本仓库的 ZIP](https://github.com/Lyuuu22222/dsh-restart/archive/refs/heads/main.zip) 并解压到固定位置，或克隆 [Lyuuu22222/dsh-restart](https://github.com/Lyuuu22222/dsh-restart)。
+2. 在 DSH 插件管理页选择从本地目录安装，选中同时包含 `package.json` 和 `cordis.patch.yml` 的文件夹。
+3. 核对包名 **`@lyuuu22222/dsh-restart`**，启用「DSH 重启」。如有同类按钮，请先停用重复项。
 
-无需安装 npm 依赖。普通网页和没有 Windows 菜单栏的客户端不显示按钮。
+无需另装 npm 依赖。npm 上的无作用域包 `dsh-restart` 属于其他作者。通过本地链接安装时，请保留安装目录，移动前先卸载插件。
 
-## 使用
+## 谁能发起重启
 
-- 点击圆形箭头，或在标题栏菜单中用方向键选中按钮后按 Enter 或空格。
-- 确认框默认聚焦「取消」。按 Esc 或选择「取消」均不会发出请求。
-- 选择「重启」后请等待。若正在修改插件配置，等安装或更新完成后再试。
+- [客户端](client.js) 在确认后发出带确认标记的 POST 请求。该标记用于表达操作意图，身份验证由 DSH 完成。
+- [Host](host.js) 要求 DSH 认证通过，调用者身份为所有者（`owner`），连接来自本机回环地址。请求携带跨站来源标记时会被拒绝。插件不读取登录凭据。
+- [Windows 脚本](relaunch.ps1) 核对桌面程序与 Host 的可执行文件路径、启动时间和父子关系。请求方不能指定要关闭的进程。
 
-若窗口关闭后没有重新打开，请检查桌面程序和 Host 是否已退出，再从开始菜单手动启动。Host 超过 20 秒未退出时，插件会停止等待，避免重复打开实例。
+如果已有重启请求，或插件配置的写锁仍在，Host 会拒绝本次操作。请等待安装或更新结束后再试。桌面窗口关闭后，脚本最多等待 20 秒让 Host 退出。若应用没有重新打开，请先确认旧进程已经退出，再从开始菜单启动 DSH。
 
-## 实现与测试
+## 验证
 
-[客户端](client.js) 在桌面菜单中注册按钮和确认框。[Host](host.js) 使用 DSH 认证，仅接受来自回环地址、具有所有者身份和确认标记的 POST 请求。它检查桌面运行环境和配置写锁，将本机进程信息交给 [Windows 脚本](relaunch.ps1)。脚本核对程序路径、创建时间和父子关系，收到确认后才执行关闭。插件不访问登录数据，不修改系统执行策略。
-
-在仓库根目录用 Node.js 22 或更高版本执行 `node --test`。自动测试模拟重启操作，不会关闭正在使用的应用。参见[验证记录](docs/项目日志.md)。
+在仓库根目录使用 Node.js 22 或更高版本运行 `node --test`。自动测试模拟重启，不会关闭桌面应用。实机验证覆盖按钮位置、键盘导航和取消操作，完整重启流程使用隔离测试进程验证。详见[项目日志](docs/项目日志.md)。
 
 ## English
 
-On Windows, install the extracted folder as a local DSH bundle and enable **DSH Restart**. Use the circular arrow beside **Edit**. Press Esc to cancel. **Save your work first.** Confirming forcibly closes the desktop app and interrupts running tasks. The same executable reopens with default arguments after the Host exits. If the Host takes more than 20 seconds to exit, start DSH manually once it has stopped.
+DSH Restart adds a circular arrow beside **Edit** in the Windows title bar. Install the extracted [repository](https://github.com/Lyuuu22222/dsh-restart) as a local DSH bundle and verify the package name `@lyuuu22222/dsh-restart`. The unscoped npm package belongs to another author.
+
+Use the arrow keys to move through the menu. Press **Enter** or **Space** to open the dialog. **Cancel** has focus by default. Press **Esc** to return without sending a request. The Host accepts only local requests authenticated by DSH as the owner.
+
+**Save your work first.** Confirming a restart forcibly closes the desktop app and interrupts running tasks. The app reopens with default arguments after the Host exits. If the Host takes more than 20 seconds to exit, start DSH manually once it has stopped.
 
 [MIT License](LICENSE)
